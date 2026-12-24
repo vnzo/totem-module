@@ -136,42 +136,42 @@
 
             /* 1. The Tap-Dance (Tuned for fast double-taps) */
 
-            td_CHome_rewind: td_CHome_rewind {
+            td_CHome_briDN: td_CHome_rewind {
                 compatible = "zmk,behavior-tap-dance";
                 #binding-cells = <0>;
                 tapping-term-ms = <200>; // Fast window for the double-tap
-                bindings = <&kp LC(HOME)>, <&kp C_RW>;
+                bindings = <&kp LC(HOME)>, <&kp C_BRI_DN>;
             };
 
             /* 2. The Hold-Tap (Tuned for slow navigation) */
 
-            L1_CHome_rewind: L1_CHome_rewind {
+            L1_CHome_briDN: L1_CHome_briDN {
                 compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
                 flavor = "tap-preferred"; // Prioritizes the Tab/Dance over the Layer
                 tapping-term-ms = <250>;   // Must hold for 250ms to trigger Layer 1
                 quick-tap-ms = <200>;      // Allows slow-but-repeated Tabbing
-                bindings = <&mo>, <&td_CHome_rewind>;
+                bindings = <&mo>, <&td_CHome_briDN>;
             };
 
-            L6_CEnd_forward: L6_CEnd_forward {
+            L6_CEnd_briUP: L6_CEnd_briUP {
                 compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
                 flavor = "tap-preferred";
                 tapping-term-ms = <250>;
                 quick-tap-ms = <200>;
-                bindings = <&mo>, <&td_end_forword>;
+                bindings = <&mo>, <&td_end_briUP>;
 
-                label = "L6_CEND_FORWARD";
+                label = "L6_CEND_BRIUP";
             };
 
-            td_end_forword: td_end_forword {
+            td_end_briUP: td_end_briUP {
                 compatible = "zmk,behavior-tap-dance";
                 #binding-cells = <0>;
                 tapping-term-ms = <200>;
-                bindings = <&kp LC(END)>, <&kp C_FF>;
+                bindings = <&kp LC(END)>, <&kp C_BRI_UP>;
 
-                label = "TD_END_FORWORD";
+                label = "TD_END_BRIUP";
             };
 
             td_next_shuffle: td_next_shuffle {
@@ -341,10 +341,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-                     &kp Q  &kp H        &kp O                 &hm LEFT_WIN U  &lt 8 QUESTION    &lt 9 G      &hm RIGHT_WIN C  &kp R                 &kp F        &kp Z
-                     &kp Y  &kp I        &kp E                 &hm LSHFT A     &lt 7 PERIOD      &kp D        &hm RSHFT T      &kp S                 &kp N        &kp B
-&mt LEFT_WIN ESCAPE  &kp J  &hm LCTRL X  &hm LEFT_ALT COMMA    &kp K           &kp SQT           &kp W        &kp M            &hm RIGHT_ALT L       &hm RCTRL P  &kp V  &rwin_explorer_pp RIGHT_WIN 0
-                                         &L1_CHome_rewind 1 0  &lt_bs_spc 2 0  &lt 3 ENTER       &lt 4 SPACE  &lt 5 DELETE     &L6_CEnd_forward 6 0
+                     &kp Q  &kp H        &kp O                &hm LEFT_WIN U  &lt 8 QUESTION    &lt 9 G      &hm RIGHT_WIN C  &kp R               &kp F        &kp Z
+                     &kp Y  &kp I        &kp E                &hm LSHFT A     &lt 7 PERIOD      &kp D        &hm RSHFT T      &kp S               &kp N        &kp B
+&mt LEFT_WIN ESCAPE  &kp J  &hm LCTRL X  &hm LEFT_ALT COMMA   &kp K           &kp SQT           &kp W        &kp M            &hm RIGHT_ALT L     &hm RCTRL P  &kp V  &rwin_explorer_pp RIGHT_WIN 0
+                                         &L1_CHome_briDN 1 0  &lt_bs_spc 2 0  &lt 3 ENTER       &lt 4 SPACE  &lt 5 DELETE     &L6_CEnd_briUP 6 0
             >;
         };
 
