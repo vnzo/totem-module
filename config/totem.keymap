@@ -136,42 +136,42 @@
 
             /* 1. The Tap-Dance (Tuned for fast double-taps) */
 
-            td_CHome_prev: td_CHome_prev {
+            td_prev_CHome: td_prev_CHome {
                 compatible = "zmk,behavior-tap-dance";
                 #binding-cells = <0>;
                 tapping-term-ms = <200>; // Fast window for the double-tap
-                bindings = <&kp LC(HOME)>, <&kp C_PREV>;
+                bindings = <&kp C_PREV>, <&kp LC(HOME)>;
             };
 
             /* 2. The Hold-Tap (Tuned for slow navigation) */
 
-            L1_CHome_prev: L1_CHome_prev {
+            L1_prev_CHome: L1_prev_CHome {
                 compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
                 flavor = "tap-preferred"; // Prioritizes the Tab/Dance over the Layer
                 tapping-term-ms = <250>;   // Must hold for 250ms to trigger Layer 1
                 quick-tap-ms = <200>;      // Allows slow-but-repeated Tabbing
-                bindings = <&mo>, <&td_CHome_prev>;
+                bindings = <&mo>, <&td_prev_CHome>;
             };
 
-            L6_CEnd_next: L6_CEnd_next {
+            L6_next_CEnd: L6_next_CEnd {
                 compatible = "zmk,behavior-hold-tap";
                 #binding-cells = <2>;
                 flavor = "tap-preferred";
                 tapping-term-ms = <250>;
                 quick-tap-ms = <200>;
-                bindings = <&mo>, <&td_end_next>;
+                bindings = <&mo>, <&td_next_CEnd>;
 
-                label = "L6_CEND_NEXT";
+                label = "L6_NEXT_CEND";
             };
 
-            td_end_next: td_end_next {
+            td_next_CEnd: td_next_CEnd {
                 compatible = "zmk,behavior-tap-dance";
                 #binding-cells = <0>;
                 tapping-term-ms = <200>;
-                bindings = <&kp LC(END)>, <&kp C_NEXT>;
+                bindings = <&kp C_NEXT>, <&kp LC(END)>;
 
-                label = "TD_END_NEXT";
+                label = "TD_NEXT_CEND";
             };
 
             td_next_shuffle: td_next_shuffle {
@@ -344,7 +344,7 @@
                      &kp Q  &kp H        &kp O               &hm LEFT_WIN U  &lt 8 QUESTION    &lt 9 G      &hm RIGHT_WIN C  &kp R              &kp F        &kp Z
                      &kp Y  &kp I        &kp E               &hm LSHFT A     &lt 7 PERIOD      &kp D        &hm RSHFT T      &kp S              &kp N        &kp B
 &mt LEFT_WIN ESCAPE  &kp J  &hm LCTRL X  &hm LEFT_ALT COMMA  &kp K           &kp SQT           &kp W        &kp M            &hm RIGHT_ALT L    &hm RCTRL P  &kp V  &rwin_explorer_pp RIGHT_WIN 0
-                                         &L1_CHome_prev 1 0  &lt_bs_spc 2 0  &lt 3 ENTER       &lt 4 SPACE  &lt 5 DELETE     &L6_CEnd_next 6 0
+                                         &L1_prev_CHome 1 0  &lt_bs_spc 2 0  &lt 3 ENTER       &lt 4 SPACE  &lt 5 DELETE     &L6_next_CEnd 6 0
             >;
         };
 
@@ -375,10 +375,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-          &kp LC(LG(T))  &kp LC(C)          &kp UP_ARROW          &hm (LEFT_WIN) LA(LC(Z))  &kp LA(LS(Q))    &kp KP_MULTIPLY  &hm RIGHT_WIN NUMBER_7    &kp NUMBER_8            &kp NUMBER_9        &kp PLUS
-          &kp LA(F4)     &kp LEFT           &kp DOWN              &kp RIGHT                 &kp LC(F)        &kp KP_DIVIDE    &hm RIGHT_SHIFT NUMBER_4  &kp NUMBER_5            &kp NUMBER_6        &kp MINUS
-&kp HOME  &kp INS        &hm (LCTRL) LC(X)  &hm (LEFT_ALT) LC(Z)  &kp LC(V)                 &kp LS(INS)      &kp PERIOD       &kp NUMBER_1              &hm RIGHT_ALT NUMBER_2  &hm RCTRL NUMBER_3  &kp PAUSE_BREAK  &kp C_AL_CALCULATOR
-                                            &kp C_PREV            &none                     &kp C_NEXT       &kp EQUAL        &kp NUMBER_0              &kp LS(LA(EQUAL))
+          &kp LC(LG(T))  &kp LC(C)          &kp UP_ARROW          &hm (LEFT_WIN) LA(LC(Z))  &kp LA(LS(Q))     &kp KP_MULTIPLY  &hm RIGHT_WIN NUMBER_7    &kp NUMBER_8            &kp NUMBER_9        &kp PLUS
+          &kp LA(F4)     &kp LEFT           &kp DOWN              &kp RIGHT                 &kp LC(F)         &kp KP_DIVIDE    &hm RIGHT_SHIFT NUMBER_4  &kp NUMBER_5            &kp NUMBER_6        &kp MINUS
+&kp HOME  &kp INS        &hm (LCTRL) LC(X)  &hm (LEFT_ALT) LC(Z)  &kp LC(V)                 &kp LS(INS)       &kp PERIOD       &kp NUMBER_1              &hm RIGHT_ALT NUMBER_2  &hm RCTRL NUMBER_3  &kp PAUSE_BREAK  &kp C_AL_CALCULATOR
+                                            &kp LC(C_PREV)        &none                     &kp LC(C_NEXT)    &kp EQUAL        &kp NUMBER_0              &kp LS(LA(EQUAL))
             >;
         };
 
